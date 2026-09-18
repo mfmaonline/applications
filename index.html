@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <title>MFMA Application</title>
+  
+   
+  <style>
+    /* Formstack-like styling */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Lato', sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #595d64;
+      background-color: #ffffff;
+    }
+    
+    .fsBody {
+      padding: 0;
+    }
+    
+    .form-container {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .section {
+      margin-bottom: 25px;
+      background-color: #edeff0;
+      padding: 25px;
+      border-radius: 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #595d64;
+      font-weight: 400;
+    }
+    
+    .field {
+      margin-bottom: 20px;
+    }
+    
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+      color: #595d64;
+      font-weight: 400;
+    }
+    
+    .field.required label:after {
+      content: " *";
+      color: #ff3c3c;
+    }
+    
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #455560;
+      background-color: #ffffff;
+      color: #595d64;
+      font-size: 14px;
+      border-radius: 0;
+    }
+    
+    .field textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      outline: none;
+      border-color: #017cc2;
+    }
+    
+    .radio-group,
+    .checkbox-group {
+      margin-bottom: 15px;
+    }
+    
+    .radio-option,
+    .checkbox-option {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    
+    .radio-option input,
+    .checkbox-option input {
+      margin-right: 8px;
+    }
+    
+    .richtext {
+      margin-bottom: 20px;
+    }
+    
+    .richtext img {
+      max-width: 300px;
+      display: block;
+      margin: 0 auto 20px;
+    }
+    
+    .instructions {
+      margin-bottom: 20px;
+      padding: 10px;
+      background-color: #f9f9f9;
+      border-left: 4px solid #595d64;
+    }
+    
+    .signature-field {
+      position: relative;
+      border: 1px dashed #455560;
+      height: 120px;
+      margin-bottom: 20px;
+      background-color: #f9f9f9;
+    }
+    
+    .signature-label {
+      position: absolute;
+      bottom: 5px;
+      left: 10px;
+      font-size: 12px;
+      color: #6e7580;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+    
+    #pad {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      z-index: 2;
+    }
+    
+    .submit-btn {
+      background-color: #1c2f3a;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 0;
+    }
+    
+    .submit-btn:hover {
+      background-color: #14252e;
+    }
+    
+    .supporting-text {
+      font-size: 12px;
+      color: #6e7580;
+      margin-top: 5px;
+    }
+    
+    .signature-controls {
+      margin-top: 5px;
+      font-size: 12px;
+    }
+    
+    .signature-controls button {
+      padding: 5px 10px;
+      margin-right: 5px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    
+    pre {
+      font-family: inherit;
+      white-space: pre-wrap;
+    }
+    
+    .name-fields {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .name-field {
+      flex: 1;
+    }
+  </style>
+</head>
+<body class="fsBody body-hosted-form">
+  <div class="form-container">
+    <form action="https://splitforms.com/api/submit" method="POST" id="applicationForm">
+      <!-- Splitforms access key (replace YOUR_ACCESS_KEY with your actual key) -->
+      <input type="hidden" name="access_key" value="28654fbbc1c740ed94311c50e19351cd">
+      
+      <!-- Logo and Title -->
+      <div class="section">
+        <div class="richtext">
+          <img src="https://github.com/mfmaonline/applications/blob/main/clientLogo.png?raw=true" alt="MFMA Logo" style="width: 300px; display: block; margin: 0 auto;">
+        </div>
+        <h2 class="section-title">METROPOLITAN FIRE MARSHALS ASSOCIATION MEMBERSHIP APPLICATION</h2>
+        
+        <div class="instructions">
+          <p>Instruction: After completing the application you must press the submit button at the end of the form to complete the process. You will receive email confirmation once your application has been reviewed.</p>
+        </div>
+      </div>
+      
+      <!-- Form Fields -->
+      <div class="section">
+        <div class="field required">
+          <label>Membership Type</label>
+          <div class="checkbox-group">
+            <div class="checkbox-option">
+              <input type="checkbox" name="membership_type" value="New Member Regular/Associate   $25.00" id="new_member">
+              <label for="new_member">New Member Regular/Associate   $25.00</label>
+            </div>
+            <div class="checkbox-option">
+              <input type="checkbox" name="membership_type" value="Membership Renewal Regular/Associate   $25.00" id="renewal">
+              <label for="renewal">Membership Renewal Regular/Associate   $25.00</label>
+            </div>
+            <div class="checkbox-option">
+              <input type="checkbox" name="membership_type" value="Membership Update Retired/Honorary" id="retired">
+              <label for="retired">Membership Update Retired/Honorary</label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="field">
+          <label for="agency_name">Agency or Organization Name (This will be publicly visible under Current Members)</label>
+          <input type="text" id="agency_name" name="agency_name">
+        </div>
+        
+        <div class="field required">
+          <label>Member Name (This will be publicly visible under Current Members)</label>
+          <div class="name-fields">
+            <div class="name-field required">
+              <input type="text" id="first_name" name="first_name" placeholder="First Name" required>
+            </div>
+            <div class="name-field required">
+              <input type="text" id="last_name" name="last_name" placeholder="Last Name" required>
+            </div>
+          </div>
+        </div>
+        
+        <div class="field">
+          <label for="title">Title (This will be publicly visible under Current Members)</label>
+          <input type="text" id="title" name="title">
+        </div>
+        
+        <div class="field">
+          <label for="agency_address">Agency Address (This will be publicly visible under Current Members)</label>
+          <input type="text" id="agency_address" name="agency_address">
+        </div>
+        
+        <div class="field">
+          <label for="home_address">Home Address (Optional)</label>
+          <input type="text" id="home_address" name="home_address">
+        </div>
+        
+        <div class="field">
+          <label for="published_phone">Published Phone (This will be publicly visible under Current Members)</label>
+          <input type="tel" id="published_phone" name="published_phone">
+        </div>
+        
+        <div class="field">
+          <label for="office_phone">Office Phone</label>
+          <input type="tel" id="office_phone" name="office_phone">
+        </div>
+        
+        <div class="field required">
+          <label for="mobile_phone">Mobile Phone</label>
+          <input type="tel" id="mobile_phone" name="mobile_phone" required>
+        </div>
+        
+        <div class="field">
+          <label for="published_email">Published Email (This will be publicly visible under Current Members)</label>
+          <input type="email" id="published_email" name="published_email">
+        </div>
+        
+        <div class="field required">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="field required">
+          <label>ICC Member?</label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="icc_member" value="Yes" id="icc_yes" required>
+              <label for="icc_yes">Yes</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="icc_member" value="No" id="icc_no">
+              <label for="icc_no">No</label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="field" id="icc_number_field" style="display:none;">
+          <label for="icc_number">ICC Member Number</label>
+          <input type="text" id="icc_number" name="icc_number">
+        </div>
+        
+        <div class="field" id="sponsor1_field" style="display:none;">
+          <label for="sponsor1_name">Sponsor 1 Name</label>
+          <input type="text" id="sponsor1_name" name="sponsor1_name">
+        </div>
+        
+        <div class="field" id="sponsor2_field" style="display:none;">
+          <label for="sponsor2_name">Sponsor 2 Name</label>
+          <input type="text" id="sponsor2_name" name="sponsor2_name">
+        </div>
+        
+        <div class="field" id="why_join_field" style="display:none;">
+          <label for="why_join">Explain why you would like to join the MFMA:</label>
+          <textarea id="why_join" name="why_join"></textarea>
+          <div class="supporting-text">Any statement on this application that is determined to be untrue or misleading is grounds for rejection of new members or termination of existing members.</div>
+        </div>
+        
+        <div class="field required">
+          <label>Signature</label>
+          <div class="signature-field">
+            <canvas id="pad"></canvas>
+            <div class="signature-label">Use your mouse or finger to draw your signature above</div>
+          </div>
+          <div class="signature-controls">
+            <button type="button" id="clearSignature">Clear Signature</button>
+          </div>
+          <input type="hidden" id="signature" name="signature" value="">
+          <input type="hidden" id="signatureStatus" name="signature_status" value="not_provided">
+        </div>
+        
+        <div class="field">
+          <label for="check_number">Check # (If paying by credit card, type Credit in this field)</label>
+          <input type="text" id="check_number" name="check_number">
+        </div>
+        
+        <div class="field">
+          <label for="comments">Comments</label>
+          <textarea id="comments" name="comments"></textarea>
+        </div>
+        
+        <div class="richtext">
+          <pre><strong>MAKE CHECKS PAYABLE TO</strong>: Metropolitan Fire Marshals Association
+Mail Check to:
+Fire Marshal Steven Welsh
+c/o Hazelwood Fire Department
+6800 Howdershell Rd
+Hazelwood MO 63042
+
+For Credit Card Payments, there will be a 3% processing fee
+
+Contact: Betty Stoecklin
+St. Louis County Fire Academy
+314-889-8670</pre>
+        </div>
+        
+        <div class="field">
+          <button type="submit" class="submit-btn">Submit Form</button>
+        </div>
+      </div>
+      
+      <!-- Splitforms required fields -->
+      <input type="hidden" name="_subject" value="MFMA Application Submission">
+      <input type="hidden" name="_to" value="sgwelsh4106@gmail.com">
+      <!-- Hidden field to combine first and last name -->
+      <input type="hidden" id="member_name" name="member_name" value="">
+    </form>
+  </div>
+
+  <script>
+    // Add conditional logic for ICC member
+    document.querySelectorAll('input[name="icc_member"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        const iccNumberField = document.getElementById('icc_number_field');
+        if (this.value === 'Yes') {
+          iccNumberField.style.display = 'block';
+        } else {
+          iccNumberField.style.display = 'none';
+        }
+      });
+    });
+    
+    // Add conditional logic for new member selection
+    document.querySelectorAll('input[name="membership_type"]').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        const showSponsors = document.getElementById('new_member').checked;
+        document.getElementById('sponsor1_field').style.display = showSponsors ? 'block' : 'none';
+        document.getElementById('sponsor2_field').style.display = showSponsors ? 'block' : 'none';
+        document.getElementById('why_join_field').style.display = showSponsors ? 'block' : 'none';
+      });
+    });
+    
+    // Combine first name and last name for the member_name hidden field
+    function updateMemberName() {
+      const firstName = document.getElementById('first_name').value;
+      const lastName = document.getElementById('last_name').value;
+      document.getElementById('member_name').value = firstName + ' ' + lastName;
+    }
+    
+    document.getElementById('first_name').addEventListener('input', updateMemberName);
+    document.getElementById('last_name').addEventListener('input', updateMemberName);
+    
+    // Signature pad functionality
+    const signatureField = document.querySelector('.signature-field');
+    const canvas = document.getElementById('pad');
+    const ctx = canvas.getContext('2d');
+    const signatureInput = document.getElementById('signature');
+    const signatureStatusInput = document.getElementById('signatureStatus');
+    
+    let isDrawing = false;
+    let lastX = 0;
+    let lastY = 0;
+    let isEmpty = true;
+    
+    // Set canvas size to match container
+    function resizeCanvas() {
+      const rect = signatureField.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height - 20; // Account for label
+      
+      // Set drawing styles
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+    }
+    
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    
+    function startDrawing(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      lastX = e.clientX - rect.left;
+      lastY = e.clientY - rect.top;
+      
+      // Mark signature as no longer empty
+      if (isEmpty) {
+        isEmpty = false;
+        signatureStatusInput.value = 'provided';
+      }
+    }
+    
+    function draw(e) {
+      if (!isDrawing) return;
+      
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      
+      lastX = x;
+      lastY = y;
+    }
+    
+    function stopDrawing() {
+      if (isDrawing) {
+        isDrawing = false;
+        saveSignature();
+      }
+    }
+    
+    // Mouse events
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDrawing);
+    canvas.addEventListener('mouseout', stopDrawing);
+    
+    // Touch events for mobile
+    canvas.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+      const touch = e.touches[0];
+      const mouseEvent = new MouseEvent('mousedown', {
+        clientX: touch.clientX,
+        clientY: touch.clientY
+      });
+      canvas.dispatchEvent(mouseEvent);
+    });
+    
+    canvas.addEventListener('touchmove', function(e) {
+      e.preventDefault();
+      const touch = e.touches[0];
+      const mouseEvent = new MouseEvent('mousemove', {
+        clientX: touch.clientX,
+        clientY: touch.clientY
+      });
+      canvas.dispatchEvent(mouseEvent);
+    });
+    
+    canvas.addEventListener('touchend', function(e) {
+      e.preventDefault();
+      const mouseEvent = new MouseEvent('mouseup', {});
+      canvas.dispatchEvent(mouseEvent);
+    });
+    
+    function saveSignature() {
+      // Save canvas as data URL with a reasonable size limit
+      const dataURL = canvas.toDataURL('image/png', 0.7);
+      signatureInput.value = dataURL;
+    }
+    
+    // Clear signature functionality
+    document.getElementById('clearSignature').addEventListener('click', function() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      signatureInput.value = '';
+      signatureStatusInput.value = 'not_provided';
+      isEmpty = true;
+    });
+    
+    // Form submission validation
+    document.getElementById('applicationForm').addEventListener('submit', function(e) {
+      // Check if signature is provided
+      if (isEmpty) {
+        e.preventDefault();
+        alert('Please provide your signature before submitting the form.');
+        return false;
+      }
+      
+      // Update the member_name field before submission
+      updateMemberName();
+    });
+  </script>
+</body>
+</html>
